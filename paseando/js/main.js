@@ -8,7 +8,7 @@ const hero = document.querySelector('.hero');
 const bookingForm = document.querySelector('#booking-form');
 const formMessage = document.querySelector('#form-message');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const apiUrl = 'http://127.0.0.1:8001';
+const apiUrl = window.location.origin;
 const walkerField = bookingForm.querySelector('[name="walkerId"]');
 const submitButton = bookingForm.querySelector('[type="submit"]');
 

@@ -1,7 +1,10 @@
 import sqlite3
+import os
 from pathlib import Path
+import shutil
 
-RUTA_BASE_DATOS = Path(__file__).resolve().parent / "paseadores.db"
+RUTA_LOCAL = Path(__file__).resolve().parent / "paseadores.db"
+RUTA_BASE_DATOS = Path(os.getenv("PASEADORES_DB_PATH", RUTA_LOCAL))
 
 
 def conectar():
@@ -12,6 +15,9 @@ def conectar():
 
 
 def crear_tablas():
+    RUTA_BASE_DATOS.parent.mkdir(parents=True, exist_ok=True)
+    if RUTA_BASE_DATOS != RUTA_LOCAL and not RUTA_BASE_DATOS.exists() and RUTA_LOCAL.exists():
+        shutil.copy2(RUTA_LOCAL, RUTA_BASE_DATOS)
     conexion = conectar()
     conexion.execute("""
         CREATE TABLE IF NOT EXISTS paseadores (
