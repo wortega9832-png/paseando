@@ -83,7 +83,7 @@ h2 { margin-bottom: 18px; color: var(--blue-deep); font-size: clamp(36px, 4.7vw,
 h2 em, h1 em { color: var(--purple); font-style: normal; }
 
 /* Hero slider */
-.hero { position: relative; min-height: 720px; height: min(800px, 92vh); margin-top: 118px; overflow: hidden; color: var(--white); background: var(--blue-deep); }
+.hero { position: relative; min-height: 720px; height: min(800px, 92vh); overflow: hidden; color: var(--white); background: var(--blue-deep); }
 .hero-slides, .hero-slide { position: absolute; inset: 0; }
 .hero-slide { display: flex; align-items: center; padding: 80px 0 100px; background-position: center; background-size: cover; opacity: 0; visibility: hidden; transform: scale(1.035); transition: opacity .8s ease, transform 5s ease, visibility .8s; }
 .hero-slide.is-active { opacity: 1; visibility: visible; transform: scale(1); }
@@ -259,7 +259,7 @@ h2 em, h1 em { color: var(--purple); font-style: normal; }
 .form-message { min-height: 0; color: var(--green-deep); text-align: center; font-size: 11px; font-weight: 600; }
 .form-message a { color: var(--purple-deep); text-decoration: underline; text-underline-offset: 2px; }
 .site-footer { padding: 55px 0 0; background: #111c3e; color: white; }
-.management-section { background: linear-gradient(180deg, #f3f7ff, #ffffff); }
+.management-section { margin-top: 118px; background: linear-gradient(180deg, #f3f7ff, #ffffff); }
 .management-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .management-card { min-width: 0; padding: 25px; border: 1px solid #e4eaf5; border-radius: 20px; background: white; box-shadow: var(--shadow-card); }
 .management-card-wide { grid-column: 1 / -1; }
@@ -328,7 +328,8 @@ h2 em, h1 em { color: var(--purple); font-style: normal; }
   .nav-links > a:not(.button) { padding: 17px 4px; border-bottom: 1px solid var(--line); color: var(--blue-deep); font-size: 16px; }
   .nav-links .nav-cta { margin-top: 24px; }
   .site-header.is-scrolled .nav-links { top: 68px; }
-  .hero { min-height: 690px; height: calc(100svh - 97px); max-height: 790px; margin-top: 97px; }
+  .hero { min-height: 690px; height: calc(100svh - 97px); max-height: 790px; }
+  .management-section { margin-top: 97px; }
   .hero-slide { align-items: flex-start; padding-top: 96px; }
   .hero-slide-one { background-position: 61% center; }.hero-slide-two { background-position: 57% center; }.hero-slide-three { background-position: 62% center; }
   .hero-shade { background: linear-gradient(90deg, rgba(10,22,55,.86), rgba(15,28,62,.54) 74%, rgba(20,27,55,.3)), linear-gradient(0deg, rgba(12,24,56,.45), transparent 55%); }
