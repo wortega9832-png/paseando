@@ -16,6 +16,16 @@ let activeSlide = 0;
 let sliderTimer;
 let touchStartX = 0;
 
+async function readApiResponse(response) {
+  const content = await response.text();
+  if (!content) return {};
+  try {
+    return JSON.parse(content);
+  } catch {
+    return { detail: content };
+  }
+}
+
 function setHeaderState() {
   header.classList.toggle('is-scrolled', window.scrollY > 30);
 }
@@ -55,7 +65,7 @@ async function loadWalkers() {
   submitButton.disabled = true;
   try {
     const response = await fetch(`${apiUrl}/paseadores`);
-    const walkers = await response.json();
+    const walkers = await readApiResponse(response);
     if (!response.ok) throw new Error(walkers.detail || 'No se pudieron cargar los paseadores.');
     if (!walkers.length) {
       walkerField.innerHTML = '<option value="" disabled selected>No hay paseadores disponibles</option>';
@@ -68,13 +78,13 @@ async function loadWalkers() {
     submitButton.disabled = false;
   } catch (error) {
     walkerField.innerHTML = '<option value="" disabled selected>No se pudo conectar con la API</option>';
-    formMessage.textContent = 'Inicia la API para cargar paseadores y guardar reservas.';
+    formMessage.textContent = error.message || 'Inicia la API para cargar paseadores y guardar reservas.';
   }
 }
 
 async function apiRequest(path, options = {}) {
   const response = await fetch(`${apiUrl}${path}`, options);
-  const result = await response.json();
+  const result = await readApiResponse(response);
   if (!response.ok) throw new Error(result.detail || 'No se pudo completar la operación.');
   return result;
 }
@@ -177,7 +187,7 @@ async function sendBooking(event) {
         comments: values.comments || ''
       })
     });
-    const result = await response.json();
+    const result = await readApiResponse(response);
     if (!response.ok) throw new Error(result.detail || 'No se pudo guardar la reserva.');
     bookingForm.reset();
     await loadWalkers();

@@ -4,10 +4,20 @@ let paseadorEditar=null
 let mascotasEditar=null
 let citaEditar=null
 
+async function leerRespuesta(respuesta) {
+    const contenido = await respuesta.text()
+    if (!contenido) return respuesta.ok ? {} : {detail: `Error ${respuesta.status}: ${respuesta.statusText || "sin respuesta del servidor"}`}
+    try {
+        return JSON.parse(contenido)
+    } catch {
+        return {detail: contenido}
+    }
+}
+
 
 async function consultarPaseadores() {
     let respuesta =await fetch(urlApi +"/paseadores")
-    let paseadores= await respuesta.json()
+    let paseadores= await leerRespuesta(respuesta)
 console.log(paseadores)
     let tarjetas=""
     //let opciones =<option value="">Paseador</option>
@@ -45,7 +55,7 @@ async function crearPaseador(params) {
     console.log(respuesta)
 
     if(!respuesta.ok){
-        let error= await respuesta.json()
+        let error= await leerRespuesta(respuesta)
         alert(error.detail)
         return
         
@@ -76,7 +86,7 @@ async function actualizarPaseador(params) {
     })
 
     if(!respuesta.ok){
-        let error= await respuesta.json()
+        let error= await leerRespuesta(respuesta)
         alert(error.detail)
         return
         
@@ -91,7 +101,7 @@ async function actualizarPaseador(params) {
 
 async function editarPaseador(id) {
     let respuesta =await fetch(urlApi +"/paseadores/"+id)
-    let p = await respuesta.json()
+    let p = await leerRespuesta(respuesta)
     alert(id)
     console.log(p)
     document.getElementById("paseadorNombre").value=p.nombre
@@ -110,7 +120,7 @@ async function eliminarPaseador(id) {
     })
 
     if(!respuesta.ok){
-        let error =await respuesta.json()
+        let error =await leerRespuesta(respuesta)
         alert(error.detail)
         return
         
@@ -122,7 +132,7 @@ async function eliminarPaseador(id) {
 // Mascotas
 async function consultarMascotas() {
     const respuesta = await fetch(urlApi + "/mascota")
-    const mascotas = await respuesta.json()
+    const mascotas = await leerRespuesta(respuesta)
     if (!respuesta.ok) throw new Error(mascotas.detail || "No se pudieron consultar las mascotas")
 
     document.getElementById("mascotas").innerHTML = mascotas.map(m => `
@@ -154,7 +164,7 @@ async function guardarMascota() {
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify(datosMascota())
     })
-    const resultado = await respuesta.json()
+    const resultado = await leerRespuesta(respuesta)
     if (!respuesta.ok) throw new Error(resultado.detail || "No se pudo guardar la mascota")
     document.getElementById("formMascota").reset()
     document.getElementById("btnMascota").textContent = "Guardar"
@@ -164,7 +174,7 @@ async function guardarMascota() {
 
 async function editarMascota(id) {
     const respuesta = await fetch(urlApi + "/mascota/" + id)
-    const mascota = await respuesta.json()
+    const mascota = await leerRespuesta(respuesta)
     if (!respuesta.ok) throw new Error(mascota.detail || "No se pudo consultar la mascota")
     document.getElementById("mascotaNombre").value = mascota.nombre
     document.getElementById("mascotaRaza").value = mascota.raza
@@ -176,7 +186,7 @@ async function editarMascota(id) {
 
 async function eliminarMascota(id) {
     const respuesta = await fetch(urlApi + "/mascota/" + id, {method: "DELETE"})
-    const resultado = await respuesta.json()
+    const resultado = await leerRespuesta(respuesta)
     if (!respuesta.ok) throw new Error(resultado.detail || "No se pudo eliminar la mascota")
     await consultatodo()
 }
@@ -184,7 +194,7 @@ async function eliminarMascota(id) {
 // Citas
 async function consultarCitas() {
     const respuesta = await fetch(urlApi + "/citas")
-    const citas = await respuesta.json()
+    const citas = await leerRespuesta(respuesta)
     if (!respuesta.ok) throw new Error(citas.detail || "No se pudieron consultar las citas")
     document.getElementById("citas").innerHTML = citas.map(c => `
         <article class="tarjeta">
@@ -201,7 +211,7 @@ async function consultarCitas() {
 
 async function consultarOpcionesPaseador() {
     const respuesta = await fetch(urlApi + "/paseadores")
-    const paseadores = await respuesta.json()
+    const paseadores = await leerRespuesta(respuesta)
     if (!respuesta.ok) throw new Error(paseadores.detail || "No se pudieron consultar los paseadores")
     const selector = document.getElementById("citaPaseador")
     const seleccionado = selector.value
@@ -221,7 +231,7 @@ async function crearCita() {
         method: citaEditar ? "PUT" : "POST",
         headers: {"Content-Type": "application/json"}, body: JSON.stringify(datos)
     })
-    const resultado = await respuesta.json()
+    const resultado = await leerRespuesta(respuesta)
     if (!respuesta.ok) throw new Error(resultado.detail || "No se pudo crear la cita")
     document.getElementById("formCita").reset()
     document.getElementById("btnCita").textContent = "Agendar"
@@ -231,7 +241,7 @@ async function crearCita() {
 
 async function editarCita(id) {
     const respuesta = await fetch(urlApi + "/citas/" + id)
-    const cita = await respuesta.json()
+    const cita = await leerRespuesta(respuesta)
     if (!respuesta.ok) throw new Error(cita.detail || "No se pudo consultar la cita")
     document.getElementById("citaMascota").value = cita.mascota_id
     document.getElementById("citaPaseador").value = cita.paseador_id
@@ -243,7 +253,7 @@ async function editarCita(id) {
 
 async function eliminarCita(id) {
     const respuesta = await fetch(urlApi + "/citas/" + id, {method: "DELETE"})
-    const resultado = await respuesta.json()
+    const resultado = await leerRespuesta(respuesta)
     if (!respuesta.ok) throw new Error(resultado.detail || "No se pudo eliminar la cita")
     await consultarCitas()
 }
