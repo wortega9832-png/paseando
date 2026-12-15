@@ -8,7 +8,7 @@ const hero = document.querySelector('.hero');
 const bookingForm = document.querySelector('#booking-form');
 const formMessage = document.querySelector('#form-message');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const apiUrl = window.location.protocol === 'file:' ? 'http://127.0.0.1:8001' : window.location.origin;
+const apiUrl = 'http://127.0.0.1:8001';
 const walkerField = bookingForm.querySelector('[name="walkerId"]');
 const submitButton = bookingForm.querySelector('[type="submit"]');
 
@@ -22,6 +22,9 @@ async function readApiResponse(response) {
   try {
     return JSON.parse(content);
   } catch {
+    if (/<\/?html|<!doctype/i.test(content)) {
+      return { detail: `La dirección ${response.url} respondió una página web, no la API de Paseando. La API debe estar abierta en ${apiUrl}.` };
+    }
     return { detail: content };
   }
 }
